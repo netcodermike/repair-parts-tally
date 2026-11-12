@@ -1,0 +1,10 @@
+{
+  "command": [
+    "{python}",
+    "app.py"
+  ],
+  "expected": {
+    "shortage": 9,
+    "parts": 3
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "jobs": [
+    {
+      "id": "A12",
+      "parts": {
+        "M4 bolt": 8,
+        "Washer": 16
+      }
+    },
+    {
+      "id": "B09",
+      "parts": {
+        "M4 bolt": 10,
+        "Bearing": 2
+      }
+    }
+  ],
+  "stock": {
+    "M4 bolt": 11,
+    "Washer": 20
+  }
+}
