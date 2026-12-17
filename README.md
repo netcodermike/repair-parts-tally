@@ -19,3 +19,7 @@ Supply unique job IDs, per-job part quantities, and on-hand stock. Quantities ar
 ## Verify
 
 Run `python check.py` with Python 3.11 or newer after the build step when applicable. The check verifies the bundled scenario and confirms that an invalid input returns an error.
+
+## Report field `shoppingList`
+
+Lists only parts to purchase and their net quantities after pooling jobs. Input files can use UTF-8 with or without a byte order mark.

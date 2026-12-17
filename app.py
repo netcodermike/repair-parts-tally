@@ -10,6 +10,8 @@ def analyze(data):
     stock = quantities(data["stock"])
     needed = Counter()
     seen = set()
+    if not isinstance(data["jobs"], list):
+        raise ValueError("Expected a job list")
     for job in data["jobs"]:
         name = job["id"]
         if not isinstance(name,str) or not name.strip() or name in seen:
@@ -18,7 +20,8 @@ def analyze(data):
         needed.update(quantities(job["parts"]))
     rows = [{"part":part,"required":count,"available":stock.get(part,0),
              "toOrder":max(0,count-stock.get(part,0))} for part,count in sorted(needed.items()) if count]
-    return {"parts":len(rows),"shortage":sum(row["toOrder"] for row in rows),"orders":rows}
+    return {"shoppingList": {r["part"]: r["toOrder"] for r in rows if r["toOrder"]},
+            "parts":len(rows),"shortage":sum(row["toOrder"] for row in rows),"orders":rows}
 
 if __name__ == "__main__":
     import json
@@ -26,7 +29,7 @@ if __name__ == "__main__":
     import sys
     try:
         path, = sys.argv[1:]
-        result = analyze(json.loads(Path(path).read_text(encoding="utf-8")))
+        result = analyze(json.loads(Path(path).read_text(encoding="utf-8-sig")))
         print(json.dumps(result, ensure_ascii=True, allow_nan=False))
     except (OSError, ValueError, TypeError, KeyError, AttributeError, OverflowError) as error:
         print(f"Invalid input: {error}", file=sys.stderr)
